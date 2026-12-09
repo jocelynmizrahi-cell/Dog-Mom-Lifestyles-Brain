@@ -1,0 +1,173 @@
+<title>My Claude Map</title>
+<meta name="claude:search" content="A one-page visual map of a small business owner's Claude setup. It shows a central business brain with skills, app connectors, projects, saved pages and chats around it, plus a step-by-step picture of how an agent does a job. Warm brand colors, like a simple home floor plan or a cheat sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and calm
+   IDEA a home floor plan: the brain is the kitchen everyone passes through, the other rooms open off it
+   PICTURE the map itself: brain at the center, five rooms around it, joined by doorways
+   COLOUR Spaciousness ground, Grounding ink, Clarity teal leads, Joyful Giving orange marks what matters, blush rooms
+   TYPE Playfair Display + Raleway
+   LAYOUT title across the top, the map full width beneath; phone stacks brain first, then rooms */
+:root{color-scheme:light dark;--bg:light-dark(#F6EEE2,#1d120c);--ink:light-dark(#30160B,#F6EEE2);--soft:light-dark(#6b4a3a,#d9c4b4);--teal:light-dark(#00727D,#5fc3c9);--orange:light-dark(#CD5A15,#f08a4b);--blush:light-dark(#F3D1BB,#3a2418);--card:light-dark(#fffaf3,#2a1a12);--line:light-dark(#DCC7B7,#4a3326);--tealsoft:light-dark(#BAD3CF,#123a3c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Raleway,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+.lead{font-size:18px;max-width:62ch;margin:12px 0 0;color:var(--soft)}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"skills keys projects" "skills brain projects" "pages brain chats";gap:18px;margin-top:28px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.room p{margin:4px 0 10px;color:var(--soft);font-size:15px}
+.room ul{margin:0;padding-left:18px;font-size:15px}
+.room li{margin:3px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.brain{grid-area:brain;background:var(--teal);color:#fff;border:none;border-radius:18px;padding:24px 26px;position:relative}
+.brain h3{font-size:28px}
+.brain p{color:#e6f4f4}
+.brain .tag{color:#ffe2c9}
+.brain ul{columns:2;column-gap:20px}
+.brain .where{margin-top:12px;font-size:14px;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px}
+.skills{grid-area:skills}.keys{grid-area:keys}.projects{grid-area:projects}.pages{grid-area:pages}.chats{grid-area:chats}
+.keys{background:var(--blush);border-color:transparent}
+.chats .warn{color:var(--orange);font-weight:700}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.step b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:19px;margin-bottom:4px}
+.step span{font-size:15px;color:var(--soft)}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;margin-bottom:8px}
+.example{margin-top:16px;background:var(--tealsoft);border-radius:14px;padding:14px 18px;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.rules{margin:0;padding-left:20px}
+.rules li{margin:8px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--blush)}
+.bad{color:var(--orange);font-weight:700}
+.foot{font-size:14px;color:var(--soft);border-top:1px solid var(--line);margin-top:8px}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"brain brain" "skills keys" "projects pages" "chats chats"}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map{grid-template-columns:minmax(0,1fr);grid-template-areas:"brain" "skills" "keys" "projects" "pages" "chats"}.brain ul{columns:1}.flow{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:7px 6px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Everything I have in Claude</h1>
+  <p class="lead">Think of it like home with your dogs. The brain is the house rules on the fridge. Skills are recipe cards. Connectors are the keys to your other rooms. An agent is Claude doing a whole job using all three.</p>
+
+  <div class="map">
+    <div class="room brain">
+      <span class="tag">The heart of the house</span>
+      <h3>My Brain</h3>
+      <p>The one true record of Dog Mom Lifestyles. Every helper reads it first, every time.</p>
+      <ul>
+        <li>Business and numbers</li>
+        <li>My offer</li>
+        <li>Julie, my one person</li>
+        <li>Voice and standards</li>
+        <li>AI Strategist rules</li>
+        <li>Original Brand Voice</li>
+      </ul>
+      <div class="where">Lives on GitHub: Dog-Mom-Lifestyles-Brain</div>
+    </div>
+
+    <div class="room skills">
+      <span class="tag">Recipe cards</span>
+      <h3>Skills</h3>
+      <p>Instructions Claude pulls out on its own when the job calls for them.</p>
+      <ul>
+        <li><b>Brand Voice</b> how my words sound</li>
+        <li><b>Dog Mom Brain</b> how a dog mom thinks and feels</li>
+        <li><b>Brand Book</b> logos, colors, fonts</li>
+        <li><b>Strategy</b> my marketing strategist</li>
+        <li><b>Vendor Command Center</b> suppliers and reorders</li>
+        <li><b>Morning brief</b> my day at a glance</li>
+      </ul>
+    </div>
+
+    <div class="room keys">
+      <span class="tag">Keys to my other rooms</span>
+      <h3>Connectors</h3>
+      <p>Let Claude look inside my apps.</p>
+      <ul>
+        <li>Shopify, Klaviyo, ShipHero</li>
+        <li>Gmail, Google Drive, Calendar</li>
+        <li>Meta ads, Canva, Higgsfield</li>
+        <li>Notion, Zapier and more</li>
+      </ul>
+    </div>
+
+    <div class="room projects">
+      <span class="tag">Workrooms on claude.ai</span>
+      <h3>Projects</h3>
+      <p>A folder of files plus instructions, for chats about one kind of work.</p>
+      <ul>
+        <li>Dog Mom Lifestyles</li>
+        <li>Dog Mom Strategist</li>
+      </ul>
+      <p style="margin-top:10px">Best use: point them at the brain, so they never hold their own older copy.</p>
+    </div>
+
+    <div class="room pages">
+      <span class="tag">Things Claude made me</span>
+      <h3>Artifacts</h3>
+      <p>Pages I can open and share.</p>
+      <ul>
+        <li>Subscription Dashboard</li>
+        <li>T-Shirt Club Ads</li>
+        <li>September Ad Concepts</li>
+        <li>Dog Mom Studio video editor</li>
+        <li>This map</li>
+      </ul>
+    </div>
+
+    <div class="room chats">
+      <span class="tag">Conversations</span>
+      <h3>Chats</h3>
+      <p>Each chat is one conversation with a helper. They come and go.</p>
+      <p class="warn">Anything not saved to the brain is lost when a chat closes.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--blush)"><div class="wrap">
+  <h2>What an agent does, step by step</h2>
+  <div class="flow">
+    <div class="step"><div class="n">1</div><b>I ask</b><span>One sentence, in my own words.</span></div>
+    <div class="step"><div class="n">2</div><b>It reads my brain</b><span>Julie, my offer, my numbers, my voice.</span></div>
+    <div class="step"><div class="n">3</div><b>It picks a skill</b><span>Brand Voice for an email, Brand Book for a graphic.</span></div>
+    <div class="step"><div class="n">4</div><b>It uses the keys</b><span>Pulls what it needs from Shopify, Klaviyo or Drive.</span></div>
+    <div class="step"><div class="n">5</div><b>It hands me a draft</b><span>I decide. Nothing is sent without me.</span></div>
+  </div>
+  <div class="example"><b>Example.</b> "Check last week's email clicks, see how many subscribers I have, then draft Friday Favorites." That's one agent doing five steps. Every chat is already an agent. A scheduled task, like my Morning brief, is an agent on a timer.</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Keeping one correct brain</h2>
+    <ol class="rules">
+      <li><b>The brain on GitHub is the one true home.</b> If two places disagree, the brain wins.</li>
+      <li><b>When something changes, update the brain.</b> A new price, a new result, an email that did well.</li>
+      <li><b>Skills and Projects read from the brain.</b> They don't keep their own older copy.</li>
+      <li><b>Finish a chat by saving.</b> Ask Claude to put anything important into the brain before you close it.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Where things disagree today</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>What</th><th>Brain</th><th>Shopify</th></tr></thead>
+      <tbody>
+        <tr><td>Ultimate Box</td><td>$49.99</td><td class="bad">$52.99</td></tr>
+        <tr><td>VIP Box</td><td>$69.99</td><td class="bad">$72.99 one time</td></tr>
+        <tr><td>VIP tee add-on</td><td>not listed</td><td>$19.99</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:15px;color:var(--soft)">Tell Claude the right prices and it updates the brain.</p>
+  </div>
+</div></section>
+
+<section class="band foot"><div class="wrap">Made December 2026. Happy mom, happy pup.</div></section>
