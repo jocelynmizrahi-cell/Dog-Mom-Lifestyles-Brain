@@ -1,0 +1,120 @@
+<title>Monday Dog Mom Report</title>
+<meta name="claude:search" content="A weekly business report for a small subscription box brand. It shows last week's email results, store orders, progress toward a monthly new-subscriber goal, and the top three things to work on this week. Warm brand colors, laid out like a calm Monday morning briefing or scorecard.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, warm: a Monday briefing from a friend who checked the numbers
+   IDEA the handwritten note on the fridge: this week's three things first, numbers beneath
+   PICTURE the goal meter: new subscribers this month against the 26 needed
+   COLOUR Spaciousness ground, Grounding ink, Clarity teal leads, Joyful Giving orange marks what needs action
+   TYPE Playfair Display + Raleway
+   LAYOUT top: title and week, then the three priorities beside the goal meter; below, email and revenue tables; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#F6EEE2,#1d120c);--ink:light-dark(#30160B,#F6EEE2);--soft:light-dark(#6b4a3a,#d9c4b4);--teal:light-dark(#00727D,#5fc3c9);--orange:light-dark(#CD5A15,#f08a4b);--blush:light-dark(#F3D1BB,#3a2418);--card:light-dark(#fffaf3,#2a1a12);--line:light-dark(#DCC7B7,#4a3326)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Raleway,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:12px}
+.sub{color:var(--soft);margin:8px 0 0;font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.todo{margin:0;padding:0;list-style:none;counter-reset:t}
+.todo li{counter-increment:t;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:none;padding-top:4px}
+.todo li::before{content:counter(t);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700}
+.todo b{display:block;font-size:17px}
+.todo span{color:var(--soft);font-size:15px}
+.goal{background:var(--teal);color:#fff;border:none}
+.goal .big{font-family:"Playfair Display",Georgia,serif;font-size:clamp(48px,7vw,72px);line-height:1}
+.goal p{color:#e6f4f4;margin:6px 0 0;font-size:15px}
+.meter{height:18px;border-radius:9px;background:rgba(255,255,255,.25);margin:16px 0 8px;overflow:hidden}
+.meter i{display:block;height:100%;background:#F5A800;border-radius:9px}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:#e6f4f4}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px;margin-bottom:18px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fig .n{font-family:"Playfair Display",Georgia,serif;font-size:30px;white-space:nowrap}
+.fig .l{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--blush);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.good{color:var(--teal);font-weight:700}
+.bad{color:var(--orange);font-weight:700}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.history td{font-size:14px}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 5px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Your week, Jocelyn</h1>
+  <p class="sub">Week of December 1 to 7, 2026. Updated every Monday morning.</p>
+
+  <div class="top">
+    <div class="card">
+      <h2>Your three things this week</h2>
+      <ol class="todo">
+        <li><div><b>Retire "Join the box" for non-subscribers.</b><span>It went out 8 times in 30 days, about 6,500 women each time, and brought in 2 orders ($70). Send one invitation instead. Friday Favorites is your proven format.</span></div></li>
+        <li><div><b>Write to your subscribers once this week.</b><span>They click 10 to 20 times more than anyone else on your list (3 to 7% versus 0.2%). Your gift plans (3, 6 or 12 months) are a natural invitation for a fellow dog mom this season.</span></div></li>
+        <li><div><b>Stop the unopened resends.</b><span>Only 2.5 to 5.5% open them and almost nobody clicks. They pull your averages down and can hurt delivery for the emails that work.</span></div></li>
+      </ol>
+    </div>
+    <div class="card goal">
+      <h2 style="color:#fff">New subscribers in December</h2>
+      <div class="big">3 <span style="font-size:.4em">so far</span></div>
+      <div class="meter"><i style="width:11.5%"></i></div>
+      <div class="ticks"><span>0</span><span>26 needed to stop shrinking</span></div>
+      <p>From Shopify only. Stripe sign-ups get added when you send your monthly Stripe numbers.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>Emails last week</h2>
+    <div class="figs">
+      <div class="fig"><div class="n">9</div><div class="l">emails sent</div></div>
+      <div class="fig"><div class="n">10</div><div class="l">orders from email</div></div>
+      <div class="fig"><div class="n">$383</div><div class="l">email revenue</div></div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Email</th><th class="num">Opened</th><th class="num">Clicked</th><th class="num">Orders</th></tr></thead>
+      <tbody>
+        <tr><td>Trendy tee sale, subscribers</td><td class="num">59%</td><td class="num good">6.4%</td><td class="num">3</td></tr>
+        <tr><td>Trendy tee sale, everyone</td><td class="num">44%</td><td class="num">0.8%</td><td class="num">4</td></tr>
+        <tr><td>Toy bundle, everyone</td><td class="num">43%</td><td class="num">0.5%</td><td class="num">1</td></tr>
+        <tr><td>Treat bundle, everyone</td><td class="num">43%</td><td class="num">0.3%</td><td class="num">1</td></tr>
+        <tr><td>$99 tee club, non-subscribers</td><td class="num">43%</td><td class="num">0.3%</td><td class="num">0</td></tr>
+        <tr><td>Join the box, non-subscribers (3 sends)</td><td class="num">43%</td><td class="num bad">0.2%</td><td class="num">0</td></tr>
+        <tr><td>Scarf gift guide, everyone</td><td class="num">44%</td><td class="num bad">0.1%</td><td class="num">0</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">From Klaviyo, orders attributed to each email. Benchmark click rate is 2 to 3%.</p>
+  </div>
+  <div>
+    <h2>Shopify last week</h2>
+    <div class="figs">
+      <div class="fig"><div class="n">$1,831</div><div class="l">Shopify revenue</div></div>
+      <div class="fig"><div class="n">33</div><div class="l">paid orders</div></div>
+    </div>
+    <p class="note" style="margin-top:0">Most December renewals billed on November 30, so they sit in the week before. Seven small first-time orders came in together on December 6 ($3 to $28), which looks like an in-person sale entered at once, so they aren't counted as new subscribers.</p>
+    <h2 style="margin-top:22px">Stripe</h2>
+    <p class="note" style="margin-top:0">Waiting for this month's two numbers: last month's gross volume and active subscriptions. Paste them in a chat any time.</p>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--blush)"><div class="wrap">
+  <h2>Week by week</h2>
+  <div class="scroll"><table class="history">
+    <thead><tr><th>Week</th><th class="num">Emails</th><th class="num">Email orders</th><th class="num">Email revenue</th><th class="num">Shopify revenue</th><th class="num">New subs</th></tr></thead>
+    <tbody>
+      <tr><td>Dec 1 to 7</td><td class="num">9</td><td class="num">10</td><td class="num">$383</td><td class="num">$1,831</td><td class="num">3</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">A new row is added every Monday. Each week is also saved in your brain on GitHub.</p>
+</div></section>
